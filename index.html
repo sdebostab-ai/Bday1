@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A little birthday surprise</title>
+  <meta name="theme-color" content="#0e1230">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div id="curtain" aria-hidden="true"></div>
+
+  <main>
+    <!-- 1. Opening -->
+    <section class="scene active" id="intro">
+      <p class="lead rise">A little birthday surprise for...</p>
+      <h1 class="name rise d1" tabindex="-1">HRIDYUTI! ✨</h1>
+      <button class="btn rise d2" data-next="birthday">Let's celebrate!</button>
+    </section>
+
+    <!-- 2. Birthday reveal -->
+    <section class="scene" id="birthday">
+      <div class="balloons" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <h2 class="title rise" tabindex="-1">HAPPY BIRTHDAY, <span>HRIDYUTI!</span> 🎂</h2>
+      <svg class="cake rise d1" viewBox="0 0 240 210" role="img" aria-label="Birthday cake with three lit candles">
+        <g fill="#f6c1cc"><rect x="79" y="40" width="8" height="42" rx="3"/><rect x="116" y="30" width="8" height="52" rx="3"/><rect x="153" y="40" width="8" height="42" rx="3"/></g>
+        <g fill="#ffd978">
+          <path class="flame" d="M83 18q10 14 0 21q-10-7 0-21z"/>
+          <path class="flame" d="M120 8q10 14 0 21q-10-7 0-21z"/>
+          <path class="flame" d="M157 18q10 14 0 21q-10-7 0-21z"/>
+        </g>
+        <rect x="58" y="78" width="124" height="54" rx="10" fill="#fbf3e4"/>
+        <path d="M58 90q0-12 12-12h100q12 0 12 12v6q-10 18-21 0q-10 14-20 0q-11 22-22 0q-10 14-20 0q-11 18-21 0q-10 12-20 0z" fill="#e8a0b0"/>
+        <rect x="34" y="130" width="172" height="58" rx="10" fill="#7a1f3d"/>
+        <path d="M34 150q21 22 43 0q21 22 43 0q21 22 43 0q21 22 43 0" fill="none" stroke="#e6c98b" stroke-width="4"/>
+        <rect x="16" y="188" width="208" height="10" rx="5" fill="#e6c98b"/>
+      </svg>
+      <button class="btn rise d2" data-next="message">Open your card</button>
+    </section>
+
+    <!-- 3 & 4. Message card and birthday magic -->
+    <section class="scene" id="message">
+      <article class="card">
+        <h2 tabindex="-1">For Hridyuti</h2>
+        <p class="reveal">Happy Birthday! 🥳✨ Although I haven't really gotten to know you personally, I've heard enough about you through Shin to know you're someone special. Wishing you a year filled with happiness, laughter, new experiences and countless beautiful memories. Hope you have an amazing day and an even better year ahead! 💗</p>
+      </article>
+      <button class="btn" id="magic">A little more birthday magic ✨</button>
+      <div aria-live="polite"><p id="wish" hidden>More smiles, more adventures, more unforgettable moments. Make this year count!</p></div>
+      <button class="btn ghost" id="last" data-next="finale" hidden>One last thing</button>
+    </section>
+
+    <!-- 5. Final screen -->
+    <section class="scene" id="finale">
+      <h2 class="title rise" tabindex="-1">Once again, Happy Birthday, <span>Hridyuti!</span> 🥳</h2>
+      <p class="lead rise d1">Hope your day is as wonderful as you are. Have the best one yet!</p>
+      <p class="sign rise d2">— Debostab</p>
+      <button class="btn ghost rise d2" data-next="intro">Replay the surprise</button>
+    </section>
+  </main>
+</body>
+</html>
